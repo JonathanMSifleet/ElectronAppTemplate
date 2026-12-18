@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "jsx": "react-jsx",
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "sourceMap": true,
+    "noImplicitAny": false,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "skipLibCheck": true,
+    "types": ["node", "jest", "@testing-library/jest-dom"],
+    "baseUrl": "..",
+    "paths": {
+      "@renderer/*": ["src/renderer/*"],
+      "@features/renderer-views": ["src/renderer/views/registry/all.ts"]
+    }
+  },
+  "include": ["../src/**/*.ts", "../src/**/*.tsx", "../src/**/*.d.ts"],
+  "exclude": [
+    "../src/renderer/__visual__/**",
+    "../src/__e2e__/**"
+  ]
+}

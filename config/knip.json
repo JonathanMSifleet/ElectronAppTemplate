@@ -1,0 +1,29 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "tags": ["-lintignore"],
+  "entry": [
+    "config/electron.vite.config.ts",
+    "config/*.config.{ts,js,cjs}",
+    "config/blank-line-rules.js",
+    "config/zustand-selectors.js",
+    "config/playwright.*.config.ts",
+    "scripts/**/*.{cjs,js,mjs}",
+    "src/index.ts",
+    "src/renderer/index.tsx",
+    "src/renderer/views/registry/*.ts",
+    "src/renderer/__visual__/**/*.ts",
+    "src/__e2e__/**/*.ts",
+    "src/**/*.test.{ts,tsx}"
+  ],
+  "project": ["src/**/*.{ts,tsx}", "config/**/*.{ts,js,cjs}", "scripts/**/*.{cjs,js,mjs}"],
+  "paths": {
+    "@features/renderer-views": ["src/renderer/views/registry/all.ts"]
+  },
+  "include": ["files", "dependencies", "unlisted", "unresolved", "binaries"],
+  "ignoreDependencies": [
+    "@biomejs/runtime",
+    "electron-builder",
+    "playwright",
+    "tailwindcss"
+  ]
+}

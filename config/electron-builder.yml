@@ -1,0 +1,72 @@
+appId: com.example.apptemplate
+productName: App Template
+directories:
+  buildResources: build
+compression: maximum
+files:
+  - 'out/**'
+  - 'resources/**'
+  - 'package.json'
+  # Source maps are opt-in for local debugging (BUILD_SOURCEMAPS=1); never ship
+  # them in the installer payload.
+  - '!out/**/*.map'
+  - '!**/.vscode/*'
+  - '!build/**'
+  - '!coverage/**'
+  - '!dist/**'
+  - '!test-results/**'
+  - '!scripts/**'
+  - '!src/*'
+  - '!**/*.test.*'
+  - '!**/*.spec.*'
+  - '!**/*.tsbuildinfo'
+  - '!electron.vite.config.{js,ts,mjs,cjs}'
+  - '!{.env,.env.*,.npmrc,pnpm-lock.yaml}'
+  - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
+electronLanguages:
+  - en-US
+win:
+  executableName: app-template
+  icon: resources/icon.png
+  target:
+    - target: nsis
+      arch:
+        - x64
+nsis:
+  shortcutName: App Template
+  uninstallDisplayName: App Template
+  # Assisted installer: the user picks per-user or per-machine and may change the
+  # install folder. The custom page in config/nsis/installer.nsh adds the
+  # optional taskbar pin on top of that.
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  runAfterFinish: true
+  deleteAppDataOnUninstall: false
+  include: config/nsis/installer.nsh
+  # No installerIcon/uninstallerIcon: NSIS needs a .ico, so electron-builder
+  # generates one from win.icon (resources/icon.png).
+mac:
+  icon: resources/icon.png
+  notarize: false
+dmg:
+  artifactName: ${name}-${version}.${ext}
+linux:
+  icon: resources/icon.png
+  target:
+    - AppImage
+    - deb
+  maintainer: maintainers@example.com
+  category: Utility
+appImage:
+  artifactName: ${name}-${version}.${ext}
+npmRebuild: false
+# Keeps Chromium's software Vulkan/GL fallback so VM and remote-desktop
+# machines still render instead of falling back to a blank window.
+afterPack: scripts/after-pack.cjs
+publish:
+  provider: generic
+  url: https://example.com/auto-updates

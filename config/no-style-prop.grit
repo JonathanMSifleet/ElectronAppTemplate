@@ -1,0 +1,9 @@
+`style={$value}` where {
+  // Only flag when the style value contains no JS variable references.
+  // Dynamic values (theme objects, virtualizer sizes, etc.) are allowed.
+  not $value <: contains JsReferenceIdentifier(),
+  register_diagnostic(
+    span = $match,
+    message = "The `style` prop is forbidden. Use Tailwind CSS utility classes instead."
+  )
+}

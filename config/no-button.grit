@@ -1,0 +1,13 @@
+or {
+  `<button $attrs>$children</button>`,
+  `<button $attrs />`
+} where {
+  not $filename <: includes("Button.tsx"),
+  not $filename <: includes(".test.tsx"),
+  not $filename <: includes("components"),
+  not $filename <: includes("views"),
+  register_diagnostic(
+    span = $match,
+    message = "Use the <Button> component from src/renderer/components/Button instead of native <button>."
+  )
+}

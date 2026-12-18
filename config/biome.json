@@ -1,0 +1,187 @@
+{
+  "root": false,
+  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
+  "plugins": [
+    "./no-style-prop.grit",
+    "./no-button.grit",
+    "./no-img-sync-decode.grit",
+    "./no-redundant-undefined.grit",
+    "./blank-line-rules.js",
+    "./zustand-selectors.js"
+  ],
+  "vcs": {
+    "enabled": false,
+    "clientKind": "git",
+    "useIgnoreFile": false
+  },
+  "files": {
+    "ignoreUnknown": false,
+    "includes": ["src/**/*.ts", "src/**/*.tsx"]
+  },
+  "formatter": {
+    "enabled": true,
+    "attributePosition": "auto",
+    "bracketSameLine": false,
+    "bracketSpacing": true,
+    "expand": "auto",
+    "formatWithErrors": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineEnding": "lf",
+    "lineWidth": 100,
+    "useEditorconfig": true
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "nursery": {
+        "useConsistentFunctionStyle": {
+          "level": "error",
+          "options": {
+            "style": "expression"
+          }
+        }
+      },
+      "a11y": {
+        "noSvgWithoutTitle": "off",
+        "useButtonType": "off",
+        "useSemanticElements": "off",
+        "useFocusableInteractive": "off"
+      },
+      "complexity": {
+        "noArguments": "error",
+        "noExtraBooleanCast": "warn",
+        "noForEach": "error",
+        "noExcessiveCognitiveComplexity": {
+          "level": "warn",
+          "options": {
+            "maxAllowedComplexity": 15
+          }
+        },
+        "noUselessFragments": "off",
+        "noUselessSwitchCase": "off",
+        "useArrowFunction": "error"
+      },
+      "correctness": {
+        "noChildrenProp": "error",
+        "noInvalidConstructorSuper": "error",
+        "noNestedComponentDefinitions": "warn",
+        "noSwitchDeclarations": "off",
+        "noUnreachableSuper": "error",
+        "noUnusedVariables": "error",
+        "useExhaustiveDependencies": "warn",
+        "useHookAtTopLevel": "error",
+        "useJsxKeyInIterable": "error",
+        "useUniqueElementIds": "off"
+      },
+      "security": {
+        "noBlankTarget": "error",
+        "noDangerouslySetInnerHtmlWithChildren": "error"
+      },
+      "style": {
+        "noCommonJs": "error",
+        "noExcessiveLinesPerFile": {
+          "level": "error",
+          "options": {
+            "maxLines": 1000
+          }
+        },
+        "noInferrableTypes": "error",
+        "noNamespace": "error",
+        "noNonNullAssertion": "warn",
+        "noRestrictedImports": "error",
+        "useArrayLiterals": "error",
+        "useAsConstAssertion": "error",
+        "useComponentExportOnlyModules": "off",
+        "useConsistentArrowReturn": {
+          "level": "error",
+          "options": {
+            "style": "asNeeded"
+          }
+        },
+        "useConsistentBuiltinInstantiation": "error",
+        "useConsistentObjectDefinitions": {
+          "level": "error",
+          "options": {
+            "syntax": "shorthand"
+          }
+        },
+        "useConst": "error",
+        "useImportType": {
+          "level": "error",
+          "options": {
+            "style": "inlineType"
+          }
+        },
+        "useShorthandFunctionType": "warn",
+        "useSingleVarDeclarator": "error",
+        "useSpreadOverApply": "error",
+        "useTemplate": "error",
+        "useThrowOnlyError": "error",
+        "noUselessElse": "off"
+      },
+      "suspicious": {
+        "noArrayIndexKey": "off",
+        "noAssignInExpressions": "off",
+        "noCommentText": "error",
+        "noConfusingLabels": "error",
+        "noConstantBinaryExpressions": "error",
+        "noDuplicateAtImportRules": "error",
+        "noDuplicateCase": "error",
+        "noDuplicateJsxProps": "error",
+        "noDuplicateObjectKeys": "error",
+        "noEmptyBlockStatements": "off",
+        "noEmptyInterface": "warn",
+        "noExplicitAny": "error",
+        "noFallthroughSwitchClause": "warn",
+        "noImplicitAnyLet": "off",
+        "noIrregularWhitespace": "error",
+        "noUnusedExpressions": "error",
+        "noVar": "error",
+        "noWith": "error",
+        "useGuardForIn": "error",
+        "useIterableCallbackReturn": "warn"
+      }
+    },
+    "includes": ["**"]
+  },
+  "overrides": [
+    {
+      "includes": ["src/main/**", "**/*.test.ts", "**/*.test.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noCommonJs": "off"
+          }
+        }
+      }
+    }
+  ],
+  "javascript": {
+    "formatter": {
+      "arrowParentheses": "asNeeded",
+      "attributePosition": "auto",
+      "bracketSameLine": false,
+      "bracketSpacing": true,
+      "jsxQuoteStyle": "double",
+      "quoteProperties": "asNeeded",
+      "quoteStyle": "single",
+      "semicolons": "always",
+      "trailingCommas": "es5"
+    }
+  },
+  "html": {
+    "formatter": {
+      "selfCloseVoidElements": "always"
+    }
+  },
+  "assist": {
+    "enabled": true,
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  }
+}

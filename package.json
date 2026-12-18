@@ -1,0 +1,82 @@
+{
+  "name": "app-template",
+  "version": "0.1.0",
+  "packageManager": "yarn@1.22.22",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "./out/main/index.js",
+  "description": "Electron + React + TypeScript desktop application template.",
+  "scripts": {
+    "prepare": "husky",
+    "agents:check": "node ./scripts/sync-agent-instructions.cjs check",
+    "agents:sync": "node ./scripts/sync-agent-instructions.cjs sync",
+    "start": "electron-vite dev --config config/electron.vite.config.ts",
+    "start:profile": "electron-vite dev --config config/electron.vite.config.ts --profile",
+    "build": "electron-vite build --config config/electron.vite.config.ts",
+    "build:dist": "powershell -ExecutionPolicy Bypass -File ./scripts/build-windows.ps1",
+    "postinstall": "node ./scripts/postinstall.cjs",
+    "test": "jest --config config/jest.config.js",
+    "test:update": "jest --config config/jest.config.js --updateSnapshot",
+    "test:coverage": "jest --config config/jest.config.js --coverage",
+    "test:e2e": "playwright test -c config/playwright.e2e.config.ts --project=chromium --project=chromium-profiling",
+    "test:e2e:profile": "playwright test -c config/playwright.e2e.config.ts profiling.e2e.ts",
+    "test:e2e:app": "playwright test -c config/playwright.e2e.config.ts app.e2e.ts",
+    "test:e2e:latency": "playwright test -c config/playwright.e2e.config.ts latency.probe.e2e.ts",
+    "test:e2e:shards": "node ./scripts/run-e2e-shards.cjs",
+    "test:screenshot": "playwright test -c config/playwright.visual.config.ts",
+    "test:screenshot:update": "playwright test -c config/playwright.visual.config.ts --update-snapshots",
+    "test:screenshot:install": "playwright install chromium",
+    "knip": "knip --config config/knip.json",
+    "check-types": "node ./scripts/check-types.cjs",
+    "lint": "biome check --config-path=config/biome.json ./src --max-diagnostics none && node ./scripts/check-underscored-props.cjs && yarn check-types && yarn knip",
+    "lint:ci": "biome check --config-path=config/biome.json ./src --max-diagnostics=0 && node ./scripts/check-underscored-props.cjs && yarn knip",
+    "lint:fix": "biome check --config-path=config/biome.json --write --unsafe ./src --max-diagnostics none && node ./scripts/check-underscored-props.cjs && yarn check-types"
+  },
+  "dependencies": {
+    "@electron-toolkit/utils": "^4.0.0",
+    "electron-log": "^5.4.4"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@electron-toolkit/tsconfig": "^2.0.0",
+    "@playwright/test": "1.64.1",
+    "@tailwindcss/vite": "^4.3.3",
+    "@tanstack/react-query": "^5.104.5",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.3",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^26.6.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "electron": "^45.0.0",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "husky": "^9.1.7",
+    "identity-obj-proxy": "^3.0.0",
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
+    "jest-fail-on-console": "^3.3.4",
+    "knip": "^6.43.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.3",
+    "ts-jest": "^29.4.15",
+    "typescript": "^5.9.3",
+    "vite": "^8.3.5",
+    "zustand": "^5.0.16"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": ">=20.19.0",
+      "onFail": "error"
+    },
+    "packageManager": {
+      "name": "yarn",
+      "version": ">=1.22.0",
+      "onFail": "error"
+    }
+  }
+}

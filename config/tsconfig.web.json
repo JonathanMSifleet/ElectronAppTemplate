@@ -1,0 +1,29 @@
+{
+  "extends": "@electron-toolkit/tsconfig/tsconfig.web.json",
+  "include": [
+    "../src/renderer/**/*",
+    "../src/shared/**/*",
+    "../src/preload/**/*"
+  ],
+  "exclude": [
+    "../src/**/*.test.ts",
+    "../src/**/*.test.tsx",
+    "../src/**/__snapshots__/**"
+  ],
+  "compilerOptions": {
+    "composite": true,
+    "noImplicitAny": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "jsx": "react-jsx",
+    "baseUrl": "..",
+    "paths": {
+      "@renderer/*": [
+        "src/renderer/*"
+      ],
+      "@features/renderer-views": [
+        "src/renderer/views/registry/all.ts"
+      ]
+    }
+  }
+}

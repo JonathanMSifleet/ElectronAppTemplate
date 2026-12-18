@@ -1,0 +1,25 @@
+{
+  // Editor tooling (VS Code TypeScript, SonarLint) discovers projects by looking
+  // for tsconfig.json upward from the open file. The real projects live in
+  // config/; this root project mirrors their strict options so editors analyze
+  // and resolve aliases the same way `yarn check-types` does.
+  "extends": "@electron-toolkit/tsconfig/tsconfig.web.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "noImplicitAny": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noEmit": true,
+    "types": ["node", "jest", "electron-vite/node"],
+    "paths": {
+      "@renderer/*": ["./src/renderer/*"],
+      "@features/renderer-views": ["./src/renderer/views/registry/all.ts"]
+    }
+  },
+  "include": ["src/**/*"],
+  "exclude": [
+    "src/**/__snapshots__/**",
+    "src/__e2e__/**",
+    "src/renderer/__visual__/**"
+  ]
+}

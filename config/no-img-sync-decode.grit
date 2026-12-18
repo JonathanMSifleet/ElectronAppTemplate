@@ -1,0 +1,7 @@
+`<img $attrs />` where {
+  not $attrs <: contains `decoding`,
+  register_diagnostic(
+    span = $match,
+    message = "Set decoding to async on every <img> so image decode never blocks the renderer main thread."
+  )
+}

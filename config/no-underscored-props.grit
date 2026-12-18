@@ -1,0 +1,6 @@
+// This rule is intentionally empty. Detecting underscored destructuring aliases
+// (`{ name: _unused }`) is handled by the check-underscored-props script
+// because GritQL cannot distinguish destructuring aliases from other colon patterns.
+`style` where {
+  $match <: `style`, $match <: `nonexistent_impossible_match_xyz`
+}

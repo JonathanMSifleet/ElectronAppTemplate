@@ -1,0 +1,45 @@
+// `foo?: T | undefined` repeats the `undefined` that `?` already permits, so it
+// is an error here. This repo enables `exactOptionalPropertyTypes`, where the two
+// spellings are *not* interchangeable: `foo?: T | undefined` is what lets a
+// maybe-undefined value be copied into the object, so a construction site needs a
+// conditional spread (`...(detail === undefined ? {} : { detail })`) or a `delete`
+// instead of assigning `undefined`. There is no autofix for the same reason —
+// dropping a union member is not a safe rewrite on its own.
+//
+// Covered members: interface / type-literal properties, optional class fields
+// and optional parameters. `foo: T | undefined` (required), unions that never
+// mention `undefined` (`number | null`), and unions nested inside another type
+// such as `Array<T | undefined>` are left alone.
+or {
+  TsPropertySignatureTypeMember(
+    type_annotation = TsTypeAnnotation(
+      ty = or { TsUnionType() as $union, TsParenthesizedType(ty = TsUnionType() as $union) }
+    )
+  ) as $member where {
+    $member <: contains `?`,
+    $union <: contains TsUndefinedType()
+  },
+  JsPropertyClassMember(
+    property_annotation = TsOptionalPropertyAnnotation(
+      type_annotation = TsTypeAnnotation(
+        ty = or { TsUnionType() as $union, TsParenthesizedType(ty = TsUnionType() as $union) }
+      )
+    )
+  ) where {
+    $union <: contains TsUndefinedType()
+  },
+  JsFormalParameter(
+    type_annotation = TsTypeAnnotation(
+      ty = or { TsUnionType() as $union, TsParenthesizedType(ty = TsUnionType() as $union) }
+    )
+  ) as $member where {
+    $member <: contains `?`,
+    $union <: contains TsUndefinedType()
+  }
+} where {
+  register_diagnostic(
+    span = $union,
+    message = "`?` already permits `undefined`; drop the `| undefined` and add maybe-undefined values with a conditional spread.",
+    severity = "error"
+  )
+}

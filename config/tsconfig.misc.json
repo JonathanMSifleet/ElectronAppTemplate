@@ -1,0 +1,21 @@
+{
+  "extends": "./tsconfig.web.json",
+  "include": [
+    "../src/index.ts",
+    "../src/setupTests.ts",
+    "../src/__e2e__/**/*",
+    "../src/renderer/**/*.test.ts",
+    "../src/renderer/**/*.test.tsx",
+    "../src/main/**/*.test.ts",
+    "../src/preload/**/*.test.ts",
+    "../src/shared/**/*.test.ts",
+    "../src/renderer/preload.d.ts",
+    "../src/preload/*.d.ts"
+  ],
+  "compilerOptions": {
+    "types": ["jest", "node", "electron-vite/node"],
+    "composite": false,
+    "incremental": true,
+    "tsBuildInfoFile": "./tsconfig.misc.tsbuildinfo"
+  }
+}

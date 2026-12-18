@@ -1,0 +1,4 @@
+yarn agents:check
+yarn lint:fix
+yarn test:coverage
+yarn test:screenshot
