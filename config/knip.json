@@ -5,6 +5,7 @@
     "config/electron.vite.config.ts",
     "config/*.config.{ts,js,cjs}",
     "config/blank-line-rules.js",
+    "config/if-statement-rules.js",
     "config/zustand-selectors.js",
     "config/playwright.*.config.ts",
     "scripts/**/*.{cjs,js,mjs}",

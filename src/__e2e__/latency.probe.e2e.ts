@@ -9,9 +9,8 @@ test('counter click paints within the probe budget', async ({ page }) => {
   await expect(button).toBeVisible();
   const latencyMs = await page.evaluate(async () => {
     const target = document.querySelector('button');
-    if (target === null) {
-      throw new Error('Button not found');
-    }
+    if (target === null) throw new Error('Button not found');
+
     const startedAt = performance.now();
     target.click();
     await new Promise<void>(resolve => {

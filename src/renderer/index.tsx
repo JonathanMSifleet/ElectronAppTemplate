@@ -4,9 +4,8 @@ import App from './App';
 import './tailwind.css';
 
 const container = document.getElementById('root');
-if (container === null) {
-  throw new Error('Root element was not found.');
-}
+if (container === null) throw new Error('Root element was not found.');
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {

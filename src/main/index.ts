@@ -12,9 +12,7 @@ const openMainWindow = async (): Promise<void> => {
   const window = await createMainWindow();
   mainWindow = window;
   window.on('closed', () => {
-    if (mainWindow === window) {
-      mainWindow = null;
-    }
+    if (mainWindow === window) mainWindow = null;
   });
 };
 
@@ -26,17 +24,13 @@ void app.whenReady().then(() => {
   registerIpcHandlers();
   void openMainWindow();
   app.on('activate', () => {
-    if (BrowserWindow.getAllWindows().length === 0) {
-      void openMainWindow();
-    }
+    if (BrowserWindow.getAllWindows().length === 0) void openMainWindow();
   });
   logInfo('[startup] app ready');
 });
 
 app.on('window-all-closed', () => {
-  if (process.platform !== 'darwin') {
-    app.quit();
-  }
+  if (process.platform !== 'darwin') app.quit();
 });
 
 process.on('uncaughtException', error => {

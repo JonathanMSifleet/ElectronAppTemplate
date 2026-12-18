@@ -8,6 +8,7 @@ const HomeView = (): ReactElement => {
   const { count, increment } = useAppStore(
     useShallow(state => ({ count: state.count, increment: state.increment }))
   );
+
   const { data: appInfo } = useQuery({
     queryKey: ['app-info'],
     queryFn: () => window.electron.app.getInfo(),
